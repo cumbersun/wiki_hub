@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 540" width="100%" height="100%">
+  <defs>
+    <style>
+      .main-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 700; font-size: 18px; fill: #0f172a; }
+      .main-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #64748b; }
+      .step-num { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 800; font-size: 13px; fill: #ffffff; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: 14px; fill: #1e293b; }
+      .card-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #475569; line-height: 1.5; }
+      .highlight-tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 600; fill: #2563eb; }
+      .warn-tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 600; fill: #d97706; }
+      .pill-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 600; fill: #ffffff; }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-4%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="header-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1020" height="540" rx="14" fill="#f8fafc"/>
+  <rect x="1" y="1" width="1018" height="538" rx="13" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Top Title Bar -->
+  <rect x="25" y="20" width="970" height="46" rx="10" fill="#ffffff" filter="url(#card-shadow)"/>
+  <rect x="25" y="20" width="8" height="46" rx="4" fill="url(#header-grad-2)"/>
+  <text x="45" y="49" class="main-title">云端与本地 Agent 流式对话全链路中继管线 (Streaming Pipeline)</text>
+  <text x="640" y="48" class="main-sub">微批缓冲 (Micro-Batching) + 单调递增 seq + 单 SQL 批量插入</text>
+
+  <!-- PIPELINE STAGES (8 Key Steps in 2 Rows) -->
+
+  <!-- ROW 1: Forward Path (User -> Server -> Daemon -> Subprocess) -->
+  <!-- Step 1 -->
+  <g transform="translate(25, 85)">
+    <rect width="220" height="180" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <circle cx="26" cy="26" r="14" fill="#3b82f6"/>
+    <text x="22" y="31" class="step-num">1</text>
+    <text x="48" y="31" class="card-title">用户发问与任务入队</text>
+    <rect x="15" y="52" width="190" height="2" fill="#eff6ff"/>
+    <text x="15" y="75" class="card-desc">• 网页发送 POST /chat/messages</text>
+    <text x="15" y="95" class="card-desc">• 写入 chat_message (role=user)</text>
+    <text x="15" y="115" class="card-desc">• 创建 agent_task (status=queued)</text>
+    <rect x="15" y="135" width="190" height="28" rx="6" fill="#f0fdf4"/>
+    <text x="25" y="153" class="highlight-tag" fill="#166534">⚡ 毫秒级入库，前端立即渲染</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M 245 175 L 275 175" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(275, 85)">
+    <rect width="220" height="180" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <circle cx="26" cy="26" r="14" fill="#3b82f6"/>
+    <text x="22" y="31" class="step-num">2</text>
+    <text x="48" y="31" class="card-title">WebSocket 事件唤醒</text>
+    <rect x="15" y="52" width="190" height="2" fill="#eff6ff"/>
+    <text x="15" y="75" class="card-desc">• Server 向对应 Daemon 的长连推送</text>
+    <text x="15" y="95" class="card-desc">• 事件: daemon:task_available</text>
+    <text x="15" y="115" class="card-desc">• 仅通知 task_id，不强推大Payload</text>
+    <rect x="15" y="135" width="190" height="28" rx="6" fill="#eff6ff"/>
+    <text x="25" y="153" class="highlight-tag">🔒 纯出站长连，突破内网穿透</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M 495 175 L 525 175" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(525, 85)">
+    <rect width="220" height="180" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <circle cx="26" cy="26" r="14" fill="#f59e0b"/>
+    <text x="22" y="31" class="step-num">3</text>
+    <text x="48" y="31" class="card-title">本地槽位检查与原子认领</text>
+    <rect x="15" y="52" width="190" height="2" fill="#fffbeb"/>
+    <text x="15" y="75" class="card-desc">• 检查 MaxConcurrentTasks 插槽</text>
+    <text x="15" y="95" class="card-desc">• 槽位空闲时发起 POST /claim</text>
+    <text x="15" y="115" class="card-desc">• DB: SELECT FOR UPDATE 抢占</text>
+    <rect x="15" y="135" width="190" height="28" rx="6" fill="#fef3c7"/>
+    <text x="25" y="153" class="warn-tag">🛡️ 本地流控，防止并发挤爆</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 745 175 L 775 175" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(775, 85)">
+    <rect width="220" height="180" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <circle cx="26" cy="26" r="14" fill="#a855f7"/>
+    <text x="22" y="31" class="step-num">4</text>
+    <text x="48" y="31" class="card-title">沙箱准备与进程调起</text>
+    <rect x="15" y="52" width="190" height="2" fill="#faf5ff"/>
+    <text x="15" y="75" class="card-desc">• Git Worktree 隔离工作目录</text>
+    <text x="15" y="95" class="card-desc">• 生成 CLAUDE.md / AGENTS.md</text>
+    <text x="15" y="115" class="card-desc">• 注入 Task-Scoped Token 凭据</text>
+    <rect x="15" y="135" width="190" height="28" rx="6" fill="#f3e8ff"/>
+    <text x="25" y="153" class="highlight-tag" fill="#7e22ce">⚙️ 进程组 (PGID) 隔离启动</text>
+  </g>
+
+  <!-- Connect Row 1 to Row 2 -->
+  <path d="M 885 265 L 885 305 L 885 325" fill="none" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <rect x="850" y="280" width="70" height="20" rx="5" fill="#d1fae5"/>
+  <text x="858" y="294" class="highlight-tag" fill="#065f46">Agent 吐字</text>
+
+  <!-- ROW 2: Reverse Streaming Path (Subprocess -> Buffer -> Server -> EventBus -> Web) -->
+  <!-- Step 5 (Bottom Right) -->
+  <g transform="translate(775, 325)">
+    <rect width="220" height="185" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <circle cx="26" cy="26" r="14" fill="#10b981"/>
+    <text x="22" y="31" class="step-num">5</text>
+    <text x="48" y="31" class="card-title">流式捕获与微批缓冲</text>
+    <rect x="15" y="52" width="190" height="2" fill="#ecfdf5"/>
+    <text x="15" y="75" class="card-desc">• 扫描 stdout: text_delta &amp; tool</text>
+    <text x="15" y="95" class="card-desc">• 赋予严格递增 seq: 0, 1, 2...</text>
+    <text x="15" y="115" class="card-desc">• 聚合缓冲: 100ms 窗口 / 32条</text>
+    <rect x="15" y="135" width="190" height="35" rx="6" fill="#d1fae5"/>
+    <text x="20" y="150" class="highlight-tag" fill="#047857">🚀 Micro-Batching 优化</text>
+    <text x="20" y="164" class="card-desc" font-size="9px">降低 90%+ 的网络与 DB 事务开销</text>
+  </g>
+
+  <!-- Arrow 5 -> 6 -->
+  <path d="M 775 415 L 745 415" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 6 (Bottom Center-Right) -->
+  <g transform="translate(525, 325)">
+    <rect width="220" height="185" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <circle cx="26" cy="26" r="14" fill="#10b981"/>
+    <text x="22" y="31" class="step-num">6</text>
+    <text x="48" y="31" class="card-title">数据脱敏与单 SQL 批量落库</text>
+    <rect x="15" y="52" width="190" height="2" fill="#ecfdf5"/>
+    <text x="15" y="75" class="card-desc">• POST /tasks/{id}/messages</text>
+    <text x="15" y="95" class="card-desc">• 敏感 Token 正则掩码 (Redact)</text>
+    <text x="15" y="115" class="card-desc">• 过滤 \u0000 字符，防 Postgres 报错</text>
+    <rect x="15" y="135" width="190" height="35" rx="6" fill="#fef2f2"/>
+    <text x="20" y="150" class="warn-tag" fill="#b91c1c">⚠️ 避坑重点：Postgres NUL</text>
+    <text x="20" y="164" class="card-desc" font-size="9px">未清洗 NUL 字节会导致整批插入回滚</text>
+  </g>
+
+  <!-- Arrow 6 -> 7 -->
+  <path d="M 525 415 L 495 415" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 7 (Bottom Center-Left) -->
+  <g transform="translate(275, 325)">
+    <rect width="220" height="185" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <circle cx="26" cy="26" r="14" fill="#10b981"/>
+    <text x="22" y="31" class="step-num">7</text>
+    <text x="48" y="31" class="card-title">实时总线有序广播</text>
+    <rect x="15" y="52" width="190" height="2" fill="#ecfdf5"/>
+    <text x="15" y="75" class="card-desc">• DB Batch 插入自带 seq 排序保证</text>
+    <text x="15" y="95" class="card-desc">• EventBus 发布 task:message</text>
+    <text x="15" y="115" class="card-desc">• Web WebSocket 接收全量流水</text>
+    <rect x="15" y="135" width="190" height="35" rx="6" fill="#ecfeff"/>
+    <text x="20" y="150" class="highlight-tag" fill="#0891b2">📡 毫秒级扇出推送</text>
+    <text x="20" y="164" class="card-desc" font-size="9px">精准投递至对应 Session / Task 房间</text>
+  </g>
+
+  <!-- Arrow 7 -> 8 -->
+  <path d="M 275 415 L 245 415" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 8 (Bottom Left) -->
+  <g transform="translate(25, 325)">
+    <rect width="220" height="185" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)"/>
+    <circle cx="26" cy="26" r="14" fill="#059669"/>
+    <text x="22" y="31" class="step-num">8</text>
+    <text x="48" y="31" class="card-title">网页增量重组与打字机渲染</text>
+    <rect x="15" y="52" width="190" height="2" fill="#ecfdf5"/>
+    <text x="15" y="75" class="card-desc">• 按 seq 自增重组，彻底杜绝乱序</text>
+    <text x="15" y="95" class="card-desc">• Text Delta 增量追加字符打字效果</text>
+    <text x="15" y="115" class="card-desc">• Tool 卡片展开 (命令、参数、返回)</text>
+    <rect x="15" y="135" width="190" height="35" rx="6" fill="#f0fdf4"/>
+    <text x="20" y="150" class="highlight-tag" fill="#15803d">✨ 极佳用户体验</text>
+    <text x="20" y="164" class="card-desc" font-size="9px">犹如云端原生大模型般流畅自然</text>
+  </g>
+</svg>

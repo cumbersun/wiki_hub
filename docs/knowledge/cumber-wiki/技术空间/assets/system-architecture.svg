@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 660" width="100%" height="100%">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; fill: #1e293b; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #64748b; }
+      .box-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 600; font-size: 15px; }
+      .node-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; fill: #1e293b; }
+      .node-subtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; fill: #64748b; }
+      .badge-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #ffffff; }
+      .edge-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .edge-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10px; fill: #475569; }
+    </style>
+    <filter id="shadow" x="-4%" y="-3%" width="108%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="node-shadow" x="-5%" y="-4%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.04"/>
+    </filter>
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#8b5cf6"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1020" height="660" rx="16" fill="#f8fafc"/>
+  <rect x="1" y="1" width="1018" height="658" rx="15" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Top Header Banner -->
+  <rect x="25" y="20" width="970" height="46" rx="10" fill="#ffffff" filter="url(#shadow)"/>
+  <rect x="25" y="20" width="8" height="46" rx="4" fill="url(#header-grad)"/>
+  <text x="45" y="49" class="title" font-size="18">本地 AI Agent 调度与执行系统 · 整体架构拓扑</text>
+  <text x="610" y="48" class="subtitle">出站 WebSocket 反向控制 + 原子认领 + 多协议 Agent 适配</text>
+
+  <!-- SECTION 1: Web Client (Left) -->
+  <g transform="translate(25, 85)">
+    <rect width="260" height="550" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect width="260" height="38" rx="14" fill="#f0fdf4"/>
+    <rect y="30" width="260" height="8" fill="#f0fdf4"/>
+    <circle cx="20" cy="19" r="6" fill="#22c55e"/>
+    <text x="35" y="24" class="box-title" fill="#166534">前端工作台 (Web / Desktop)</text>
+
+    <!-- Node: Web Chat UI -->
+    <g transform="translate(15, 55)">
+      <rect width="230" height="95" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="95" rx="2" fill="#22c55e"/>
+      <text x="14" y="25" class="node-text">Chat &amp; Issue 交互界面</text>
+      <text x="14" y="45" class="node-subtext">• 发起多轮对话 / 代码修复任务</text>
+      <text x="14" y="65" class="node-subtext">• 渲染实时思考 &amp; Tool 执行卡片</text>
+      <text x="14" y="83" class="node-subtext">• 增量重组流式文本 (seq 排序)</text>
+    </g>
+
+    <!-- Node: Web WS Client -->
+    <g transform="translate(15, 175)">
+      <rect width="230" height="75" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="75" rx="2" fill="#10b981"/>
+      <text x="14" y="25" class="node-text">Web WebSocket 客户端</text>
+      <text x="14" y="45" class="node-subtext">• 监听 EventBus 广播的 task:message</text>
+      <text x="14" y="63" class="node-subtext">• 接收状态变更与完成信号</text>
+    </g>
+
+    <!-- Node: Client State Store -->
+    <g transform="translate(15, 275)">
+      <rect width="230" height="75" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="75" rx="2" fill="#10b981"/>
+      <text x="14" y="25" class="node-text">状态缓存层 (TanStack / Zustand)</text>
+      <text x="14" y="45" class="node-subtext">• Task Messages 内存流式缓存</text>
+      <text x="14" y="63" class="node-subtext">• 乐观更新与回滚控制</text>
+    </g>
+
+    <g transform="translate(15, 375)">
+      <rect width="230" height="155" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+      <text x="14" y="24" class="node-text" fill="#475569">💡 前端体验亮点</text>
+      <text x="14" y="48" class="node-subtext">• 零感知：对用户而言与云端无异</text>
+      <text x="14" y="70" class="node-subtext">• 步骤可视化：Tool 执行状态实时跳动</text>
+      <text x="14" y="92" class="node-subtext">• 防乱序：单调 seq 保障绝对有序</text>
+      <text x="14" y="114" class="node-subtext">• 打断控制：一键点击发送 interrupt</text>
+      <text x="14" y="136" class="node-subtext">• 历史回放：刷新页面从 DB 完整重构</text>
+    </g>
+  </g>
+
+  <!-- SECTION 2: Cloud Server (Center) -->
+  <g transform="translate(310, 85)">
+    <rect width="320" height="550" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect width="320" height="38" rx="14" fill="#eff6ff"/>
+    <rect y="30" width="320" height="8" fill="#eff6ff"/>
+    <circle cx="20" cy="19" r="6" fill="#3b82f6"/>
+    <text x="35" y="24" class="box-title" fill="#1e40af">云端调度服务 (Cloud Server)</text>
+
+    <!-- Node: API Gateway -->
+    <g transform="translate(15, 55)">
+      <rect width="290" height="75" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="75" rx="2" fill="#3b82f6"/>
+      <text x="14" y="24" class="node-text">API 网关 &amp; 路由调度</text>
+      <text x="14" y="45" class="node-subtext">• POST /chat/sessions/{id}/messages (用户发问)</text>
+      <text x="14" y="63" class="node-subtext">• POST /tasks/{id}/messages (Daemon批量上报)</text>
+    </g>
+
+    <!-- Node: Daemon WS Hub -->
+    <g transform="translate(15, 145)">
+      <rect width="290" height="85" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="85" rx="2" fill="#2563eb"/>
+      <text x="14" y="24" class="node-text">Daemon WebSocket Hub</text>
+      <text x="14" y="45" class="node-subtext">• 维护长连接 &amp; 15s 心跳 Lease (Keepalive)</text>
+      <text x="14" y="63" class="node-subtext">• 下发唤醒事件: daemon:task_available</text>
+      <text x="14" y="78" class="node-subtext">• 支持 WS RPC 极速认领: tasks.claim</text>
+    </g>
+
+    <!-- Node: Task Queue & State Machine -->
+    <g transform="translate(15, 245)">
+      <rect width="290" height="85" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="85" rx="2" fill="#3b82f6"/>
+      <text x="14" y="24" class="node-text">任务状态机 (Task State Engine)</text>
+      <text x="14" y="45" class="node-subtext">• 排队中 (queued) → 已分发 (dispatched)</text>
+      <text x="14" y="63" class="node-subtext">• 运行中 (running) → 完成 (completed/failed)</text>
+      <text x="14" y="78" class="node-subtext">• 原子认领: SELECT FOR UPDATE SKIP LOCKED</text>
+    </g>
+
+    <!-- Node: EventBus -->
+    <g transform="translate(15, 345)">
+      <rect width="290" height="75" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="75" rx="2" fill="#0284c7"/>
+      <text x="14" y="24" class="node-text">实时消息总线 (EventBus / PubSub)</text>
+      <text x="14" y="45" class="node-subtext">• 按 seq 严格有序广播 task:message</text>
+      <text x="14" y="63" class="node-subtext">• 支持 Redis 分布式集群扇出路由</text>
+    </g>
+
+    <!-- Node: PostgreSQL DB -->
+    <g transform="translate(15, 435)">
+      <rect width="290" height="95" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="95" rx="2" fill="#475569"/>
+      <text x="14" y="24" class="node-text">PostgreSQL 核心数据存储</text>
+      <text x="14" y="45" class="node-subtext">• chat_session / chat_message (高层对话历史)</text>
+      <text x="14" y="65" class="node-subtext">• agent_task / task_message (底层流水详情)</text>
+      <text x="14" y="85" class="node-subtext">• 单 SQL 原生 Array 批量插入 (IO:XactSync优化)</text>
+    </g>
+  </g>
+
+  <!-- SECTION 3: Local Machine (Right) -->
+  <g transform="translate(655, 85)">
+    <rect width="340" height="550" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect width="340" height="38" rx="14" fill="#fdf4ff"/>
+    <rect y="30" width="340" height="8" fill="#fdf4ff"/>
+    <circle cx="20" cy="19" r="6" fill="#a855f7"/>
+    <text x="35" y="24" class="box-title" fill="#7e22ce">用户本地工作机 (User Local Machine)</text>
+
+    <!-- Node: Daemon Core -->
+    <g transform="translate(15, 55)">
+      <rect width="310" height="95" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="95" rx="2" fill="#8b5cf6"/>
+      <text x="14" y="24" class="node-text">Agent Daemon 核心调度器</text>
+      <text x="14" y="45" class="node-subtext">• 扫描本地 PATH 自动探测 Agent (claude/codex/agy)</text>
+      <text x="14" y="65" class="node-subtext">• 并发槽位信号量 (MaxConcurrentTasks 流控)</text>
+      <text x="14" y="85" class="node-subtext">• 微批聚合缓冲 (100ms / 32条消息 Flush Buffer)</text>
+    </g>
+
+    <!-- Node: Multi-Protocol Process Adapters -->
+    <g transform="translate(15, 165)">
+      <rect width="310" height="150" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="150" rx="2" fill="#ec4899"/>
+      <text x="14" y="24" class="node-text">多协议 Agent 进程适配层 (Adapters)</text>
+      
+      <!-- Sub-adapter 1 -->
+      <rect x="12" y="36" width="286" height="32" rx="5" fill="#fdf2f8" stroke="#fbcfe8"/>
+      <text x="20" y="56" class="node-subtext" font-weight="600" fill="#9d174d">Claude Code:</text>
+      <text x="100" y="56" class="node-subtext">Stdio Stream-JSON | stdin 管道传指令</text>
+
+      <!-- Sub-adapter 2 -->
+      <rect x="12" y="73" width="286" height="32" rx="5" fill="#faf5ff" stroke="#e9d5ff"/>
+      <text x="20" y="93" class="node-subtext" font-weight="600" fill="#6b21a8">OpenAI Codex:</text>
+      <text x="105" y="93" class="node-subtext">JSON-RPC 2.0 app-server | thread/resume</text>
+
+      <!-- Sub-adapter 3 -->
+      <rect x="12" y="110" width="286" height="32" rx="5" fill="#fffbeb" stroke="#fde68a"/>
+      <text x="20" y="130" class="node-subtext" font-weight="600" fill="#92400e">Antigravity (agy):</text>
+      <text x="125" y="130" class="node-subtext">One-shot -p | 日志回溯 &amp; 兜底恢复</text>
+    </g>
+
+    <!-- Node: Isolation & Sandbox Worktree -->
+    <g transform="translate(15, 330)">
+      <rect width="310" height="105" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="105" rx="2" fill="#f59e0b"/>
+      <text x="14" y="24" class="node-text">隔离执行沙箱 (Worktree &amp; Context)</text>
+      <text x="14" y="45" class="node-subtext">• Git Worktree 隔离：零污染用户正在编辑的代码</text>
+      <text x="14" y="65" class="node-subtext">• 动态上下文：生成 CLAUDE.md / AGENTS.md</text>
+      <text x="14" y="85" class="node-subtext">• 凭证隔离：注入临时 Task-Scoped Token</text>
+      <text x="14" y="100" class="node-subtext">• MCP 注入：隔离写入独立 config.toml</text>
+    </g>
+
+    <!-- Node: Robustness Guardrails -->
+    <g transform="translate(15, 450)">
+      <rect width="310" height="85" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#node-shadow)"/>
+      <rect x="0" y="0" width="4" height="85" rx="2" fill="#ef4444"/>
+      <text x="14" y="24" class="node-text">鲁棒性保障与守护安全网</text>
+      <text x="14" y="45" class="node-subtext">• 进程组杀灭：setsid + 负 PID 信号，防僵尸孤儿</text>
+      <text x="14" y="65" class="node-subtext">• 双看门狗：Idle Watchdog (静默) vs Tool (放宽)</text>
+      <text x="14" y="78" class="node-subtext">• 异常捕获：NUL 字符清洗 &amp; 敏感 Token 正则掩码</text>
+    </g>
+  </g>
+
+  <!-- INTER-MODULE FLOW ARROWS -->
+  <!-- 1. Web to Server (User Prompt) -->
+  <path d="M 275 180 L 325 180" fill="none" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="275" y="158" width="50" height="18" rx="4" fill="#dcfce7"/>
+  <text x="281" y="171" class="edge-label" fill="#15803d">①发问</text>
+
+  <!-- 2. Server to Web (Broadcast Message) -->
+  <path d="M 325 465 L 275 465" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="275" y="443" width="50" height="18" rx="4" fill="#e0f2fe"/>
+  <text x="281" y="456" class="edge-label" fill="#0369a1">⑦广播</text>
+
+  <!-- 3. Local to Server (Outbound WS) -->
+  <path d="M 670 200 L 620 200" fill="none" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <rect x="622" y="178" width="50" height="18" rx="4" fill="#f3e8ff"/>
+  <text x="627" y="191" class="edge-label" fill="#7e22ce">②长连</text>
+
+  <!-- 4. Server to Local (Wakeup Event) -->
+  <path d="M 620 250 L 670 250" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow-blue)"/>
+  <rect x="622" y="235" width="50" height="18" rx="4" fill="#eff6ff"/>
+  <text x="627" y="248" class="edge-label" fill="#1e40af">③唤醒</text>
+
+  <!-- 5. Local to Server (Claim Task) -->
+  <path d="M 670 310 L 620 310" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <rect x="622" y="293" width="50" height="18" rx="4" fill="#fef3c7"/>
+  <text x="627" y="306" class="edge-label" fill="#b45309">④认领</text>
+
+  <!-- 6. Local to Server (Batch Upload Messages) -->
+  <path d="M 670 410 L 620 410" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="622" y="388" width="50" height="18" rx="4" fill="#d1fae5"/>
+  <text x="627" y="401" class="edge-label" fill="#047857">⑥上报</text>
+</svg>

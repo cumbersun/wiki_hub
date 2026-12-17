@@ -113,7 +113,7 @@ nav:
 
 首期接入 Financehub App 验证聚合和自动发布；迁移 `cumber-wiki` 和 `consignment_wiki` 时按内容类型分别处理：
 
-- `cumber-wiki` 首轮已将通用笔记《Claude Code Plugin 机制总结》整理到 `docs/knowledge/`。后续只筛选适合公开的个人总结和跨项目知识，不整库搬迁。
+- `cumber-wiki` 已将确认纳入范围的 Markdown 文档与相关附件迁入 `docs/knowledge/cumber-wiki/`，保留目录结构；个人知识索引单独维护。后续新增内容继续逐批确认是否适合公开。
 - 将 `consignment_wiki` 中仍有效的项目实现文档归回对应项目仓库的 `docs/`，由项目 Git 管理，再从 Hub 配置导入。
 - 迁移 Markdown、附件和链接时保留来源与上下文；Obsidian `[[wikilink]]`、嵌入等语法需转换或验证为站点支持的格式。
 - 迁移前确认哪些文档可公开；合同、风控、客户资料和其他内部内容默认不发布。
@@ -122,7 +122,7 @@ nav:
 
 1. 已完成：加入 Financehub App 的 4 个 Markdown 页面白名单、首页和 Pages 自动部署工作流。
 2. 首次推送后在仓库 Settings → Pages 将 Source 设为 GitHub Actions，并检查 Actions 构建和发布结果。
-3. `cumber-wiki` 先完成一篇通用技术笔记迁移；后续逐批复核其他内容是否有效、是否属于 Hub，以及是否允许公开。
+3. `cumber-wiki` 已完成本轮文档迁移；`consignment_wiki` 后续按项目归属与公开范围逐批处理。
 4. 如接入私有来源，改用受访问控制的站点托管方式，并为 CI 配置只读仓库凭据；不要将私有内容部署到公开 Pages。
 
 ## 参考

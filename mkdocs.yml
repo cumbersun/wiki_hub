@@ -11,7 +11,6 @@ theme:
       accent: blue
   features:
     - navigation.sections
-    - navigation.expand
     - navigation.top
     - search.suggest
     - search.highlight
@@ -34,12 +33,164 @@ plugins:
             - docs/state.md
 
 nav:
-  - 首页: index.md
-  - 个人知识:
-      - 知识索引: knowledge/index.md
-      - Claude Code Plugin 机制总结: knowledge/Claude Code Plugin 机制总结.md
-  - Financehub App:
-      - 需求说明: financehub-app/docs/prd.md
-      - 会员模块功能设计: financehub-app/docs/prd-membership.md
-      - 会员模块数据库设计: financehub-app/docs/db-membership.md
-      - 状态管理机制: financehub-app/docs/state.md
+  - "首页": "index.md"
+  - "个人知识":
+      - "知识索引": "knowledge/index.md"
+      - "Claude Code Plugin 机制总结": "knowledge/Claude Code Plugin 机制总结.md"
+      - "cumber-wiki":
+          - "文档库": "knowledge/cumber-wiki/index.md"
+          - "个人工作台体系全景方案": "knowledge/cumber-wiki/个人工作台体系全景方案.md"
+          - "个人agent工作台":
+              - "00-项目总览与控制面":
+                  - "个人 Agent 工作台：项目控制面索引": "knowledge/cumber-wiki/个人agent工作台/00-项目总览与控制面/00-项目控制面索引.md"
+                  - "个人 Agent 工作台：整体架构与系统全景": "knowledge/cumber-wiki/个人agent工作台/00-项目总览与控制面/01-整体架构与系统全景.md"
+                  - "当前工作与会话交接": "knowledge/cumber-wiki/个人agent工作台/00-项目总览与控制面/02-当前工作与会话交接.md"
+                  - "交接历史":
+                      - "当前工作与会话交接": "knowledge/cumber-wiki/个人agent工作台/00-项目总览与控制面/交接历史/02-当前工作与会话交接-archive-2026-10-26.md"
+              - "01-项目需求与用户旅程":
+                  - "项目需求基线": "knowledge/cumber-wiki/个人agent工作台/01-项目需求与用户旅程/01-项目需求基线.md"
+                  - "用户角色与用户旅程": "knowledge/cumber-wiki/个人agent工作台/01-项目需求与用户旅程/02-用户角色与用户旅程.md"
+                  - "需求验收与非功能需求": "knowledge/cumber-wiki/个人agent工作台/01-项目需求与用户旅程/03-需求验收与非功能需求.md"
+                  - "D0 范围、用户旅程与验收基线": "knowledge/cumber-wiki/个人agent工作台/01-项目需求与用户旅程/04-D0范围与验收基线.md"
+                  - "需求与用户旅程入口": "knowledge/cumber-wiki/个人agent工作台/01-项目需求与用户旅程/README.md"
+              - "02-架构与技术设计":
+                  - "总体架构专题入口": "knowledge/cumber-wiki/个人agent工作台/02-架构与技术设计/01-总体架构.md"
+                  - "领域模型与数据设计专题入口": "knowledge/cumber-wiki/个人agent工作台/02-架构与技术设计/02-领域模型与数据设计.md"
+                  - "API、SSE、CLI 与事件契约专题入口": "knowledge/cumber-wiki/个人agent工作台/02-架构与技术设计/03-API-SSE-CLI-事件契约.md"
+                  - "状态机与任务生命周期专题入口": "knowledge/cumber-wiki/个人agent工作台/02-架构与技术设计/04-状态机与任务生命周期.md"
+                  - "身份、权限与审计专题入口": "knowledge/cumber-wiki/个人agent工作台/02-架构与技术设计/05-身份权限与审计.md"
+                  - "代码同步与外部系统边界专题入口": "knowledge/cumber-wiki/个人agent工作台/02-架构与技术设计/06-代码同步与外部系统边界.md"
+                  - "部署拓扑与运行边界专题入口": "knowledge/cumber-wiki/个人agent工作台/02-架构与技术设计/07-部署拓扑与运行边界.md"
+                  - "WBS 0.1 技术架构与架构基线评审包": "knowledge/cumber-wiki/个人agent工作台/02-架构与技术设计/08-WBS0.1技术架构与架构基线评审包.md"
+                  - "架构与技术设计入口": "knowledge/cumber-wiki/个人agent工作台/02-架构与技术设计/README.md"
+              - "03-项目决策与基线":
+                  - "决策登记簿": "knowledge/cumber-wiki/个人agent工作台/03-项目决策与基线/00-决策登记簿.md"
+                  - "决策记录": "knowledge/cumber-wiki/个人agent工作台/03-项目决策与基线/01-原则与范围决策.md"
+                  - "详细设计决策": "knowledge/cumber-wiki/个人agent工作台/03-项目决策与基线/02-详细技术决策.md"
+                  - "个人 Agent 工作台文档改造与闭环评审执行计划": "knowledge/cumber-wiki/个人agent工作台/03-项目决策与基线/03-文档改造执行计划.md"
+                  - "变更记录与基线版本": "knowledge/cumber-wiki/个人agent工作台/03-项目决策与基线/04-变更记录与基线版本.md"
+              - "04-交付计划与WBS":
+                  - "WBS 全览": "knowledge/cumber-wiki/个人agent工作台/04-交付计划与WBS/00-WBS全览.md"
+                  - "WBS 完全任务拆解与交付字典": "knowledge/cumber-wiki/个人agent工作台/04-交付计划与WBS/01-WBS完全任务拆解与交付字典.md"
+                  - "平台开发仓库 AI 工作流与协同方案（简化主路径与高级实现附录）": "knowledge/cumber-wiki/个人agent工作台/04-交付计划与WBS/02-实施方案与Agent工作流.md"
+                  - "交付映射与 Gate 计划": "knowledge/cumber-wiki/个人agent工作台/04-交付计划与WBS/03-交付映射与Gate计划.md"
+                  - "WBS 基线与动态核对机制": "knowledge/cumber-wiki/个人agent工作台/04-交付计划与WBS/04-WBS基线与动态核对机制.md"
+                  - "100% 完成度与交付关闭标准": "knowledge/cumber-wiki/个人agent工作台/04-交付计划与WBS/05-完成度与交付关闭标准.md"
+                  - "开发者使用 Agent 推进项目指南": "knowledge/cumber-wiki/个人agent工作台/04-交付计划与WBS/06-开发者使用Agent推进项目指南.md"
+                  - "交付计划与 WBS 入口": "knowledge/cumber-wiki/个人agent工作台/04-交付计划与WBS/README.md"
+              - "05-质量验证与验收":
+                  - "子计划：设计一致性验证矩阵与质量门禁": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/01-设计一致性验证矩阵与质量门禁.md"
+                  - "子计划：全链路集成联调与端到端验收方案": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/02-全链路集成联调与端到端验收方案.md"
+                  - "G0 评审输入包：范围与架构基线": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/03-G0范围与架构基线评审输入包.md"
+                  - "证据规范与验收物料": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/04-证据规范与验收物料.md"
+                  - "G1 评审输入包：身份、领域与权限": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/05-G1身份领域与权限评审输入包.md"
+                  - "G2 评审输入包：规则、接口与资源": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/06-G2规则接口与资源评审输入包.md"
+                  - "G3 评审输入包：Web、测试与安全": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/07-G3Web测试与安全评审输入包.md"
+                  - "G4 评审输入包：跨文档一致性": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/08-G4跨文档一致性评审输入包.md"
+                  - "G5 评审输入包：基线冻结与开发准入": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/09-G5基线冻结与开发准入评审输入包.md"
+                  - "质量验证与验收入口": "knowledge/cumber-wiki/个人agent工作台/05-质量验证与验收/README.md"
+              - "06-模块设计与实现":
+                  - "01-task-核心管理":
+                      - "子计划 1.1：MySQL 物理表结构与 Drizzle ORM 数据层详细设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/01-task-核心管理/01-1-MySQL物理表结构与ORM设计.md"
+                      - "子计划 1.2：状态机与规则防御引擎设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/01-task-核心管理/01-2-状态机与规则防御引擎设计.md"
+                      - "子计划 1.3：API 网关与接口契约设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/01-task-核心管理/01-3-API网关与接口契约设计.md"
+                      - "子计划 1.4：CLI 客户端与 `task login` 交互设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/01-task-核心管理/01-4-CLI客户端与task-login设计.md"
+                      - "模块 01：task 核心管理模块": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/01-task-核心管理/README.md"
+                  - "02-workbench-web-看板":
+                      - "子计划 2.1：Web 前端工程架构与实时数据流设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/02-workbench-web-看板/02-1-Web前端工程架构与实时数据流.md"
+                      - "子计划 2.2：六泳道看板与多维过滤系统详细设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/02-workbench-web-看板/02-2-六泳道看板与多维过滤系统.md"
+                      - "子计划 2.3：Task 详情抽屉五大 Tab 规范": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/02-workbench-web-看板/02-3-Task详情抽屉五大Tab规范.md"
+                      - "子计划 2.4：Requirement Inbox 候选需求流设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/02-workbench-web-看板/02-4-Requirement-Inbox候选需求流.md"
+                      - "模块 02：workbench-web 可视化看板模块": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/02-workbench-web-看板/README.md"
+                  - "03-codes-代码连接":
+                      - "子计划 3.1：软链接规范、云端代码镜像与 Task Worktree": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/03-codes-代码连接/03-1-软链接规范与云端代码镜像维护.md"
+                      - "模块 03：codes 代码连接与工作区模块": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/03-codes-代码连接/README.md"
+                  - "04-claude-im-飞书机器人":
+                      - "子计划 4.1：常驻服务接入与飞书事件分发架构设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/04-claude-im-飞书机器人/04-1-常驻服务接入与事件分发架构.md"
+                      - "子计划 4.2：意图识别与任务分支定位算法设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/04-claude-im-飞书机器人/04-2-意图识别与任务分支定位算法.md"
+                      - "子计划 4.3：Git 流与 Agent 源码直读反查引擎详细设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/04-claude-im-飞书机器人/04-3-Git流与Agent源码直读反查引擎.md"
+                      - "子计划 4.4：富文本卡片渲染与审批回调详细设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/04-claude-im-飞书机器人/04-4-富文本卡片渲染与审批回调设计.md"
+                      - "模块 04：claude-im 飞书机器人模块": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/04-claude-im-飞书机器人/README.md"
+                  - "05-nimbus-release-发布门禁":
+                      - "子计划 5.1：受控发布流水线与物证审查详细设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/05-nimbus-release-发布门禁/05-1-受控发布流水线与物证审查详细设计.md"
+                      - "模块 05：nimbus-release 发布与发布事实模块": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/05-nimbus-release-发布门禁/README.md"
+                  - "06-agent-适配执行":
+                      - "子计划 6.1：多 Provider 统一适配与上下文信封规范详细设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/06-agent-适配执行/06-1-多Provider统一适配与上下文信封规范.md"
+                      - "子计划 6.2：Multica CLI 任务创建与 Issue 编排详细设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/06-agent-适配执行/06-2-Multica-CLI任务创建与Issue编排详细设计.md"
+                      - "模块 06：Agent 适配与执行": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/06-agent-适配执行/README.md"
+                  - "07-系统集成方案":
+                      - "子计划 7.1：云主机基础拓扑与 Docker 容器编排设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/07-系统集成方案/07-1-云主机基础拓扑与Docker容器编排设计.md"
+                      - "子计划 7.2：云端代码镜像池与定时拉取自愈方案": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/07-系统集成方案/07-2-云端代码镜像池与定时拉取自愈方案.md"
+                      - "子计划 7.3：统一身份鉴权与跨端认证打通方案": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/07-系统集成方案/07-3-统一身份鉴权与跨端认证打通方案.md"
+                      - "子计划 7.4：自动化一键装配脚本与部署验收 SOP": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/07-系统集成方案/07-4-自动化一键装配脚本与端到端验收方案.md"
+                      - "子计划 7.5：admin-workbench 平台开发仓库 Monorepo 工程规范与分发交付设计": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/07-系统集成方案/07-5-开发仓库Monorepo工程规范与分发交付设计.md"
+                      - "模块 07：系统集成与部署运行方案": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/07-系统集成方案/README.md"
+                  - "08-WBS0.2-详细技术方案包":
+                      - "WBS-0.2 详细技术方案包：包级关闭核验报告": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/08-WBS0.2-详细技术方案包/00-WBS0.2详细技术方案包-包级关闭核验报告.md"
+                      - "WBS-0.2 子链 A：数据与契约核心详细方案": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/08-WBS0.2-详细技术方案包/01-数据与契约核心详细方案.md"
+                      - "WBS-0.2 子链 B：执行面与外部适配详细方案": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/08-WBS0.2-详细技术方案包/02-执行面与外部适配详细方案.md"
+                      - "WBS-0.2 子链 C：状态规则与运行编排详细方案": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/08-WBS0.2-详细技术方案包/03-状态规则与运行编排详细方案.md"
+                      - "WBS-0.2 子链 D：Web 与用户交互详细方案": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/08-WBS0.2-详细技术方案包/04-Web与用户交互详细方案.md"
+                      - "WBS-0.2-E：部署、测试、运维与验收详细方案": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/08-WBS0.2-详细技术方案包/05-部署测试运维与验收详细方案.md"
+                      - "WBS-0.2 详细技术方案包": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/08-WBS0.2-详细技术方案包/README.md"
+                  - "模块设计与实现": "knowledge/cumber-wiki/个人agent工作台/06-模块设计与实现/index.md"
+              - "07-部署运维与移交":
+                  - "备份恢复与回滚":
+                      - "备份恢复与回滚归档规范": "knowledge/cumber-wiki/个人agent工作台/07-部署运维与移交/备份恢复与回滚/README.md"
+                  - "部署拓扑与环境":
+                      - "部署拓扑与环境归档规范": "knowledge/cumber-wiki/个人agent工作台/07-部署运维与移交/部署拓扑与环境/README.md"
+                  - "身份凭据与权限":
+                      - "身份凭据与权限归档规范": "knowledge/cumber-wiki/个人agent工作台/07-部署运维与移交/身份凭据与权限/README.md"
+                  - "同步监控与自愈":
+                      - "同步监控与自愈归档规范": "knowledge/cumber-wiki/个人agent工作台/07-部署运维与移交/同步监控与自愈/README.md"
+                  - "Pilot知识转移与运营移交":
+                      - "Pilot 知识转移与运营移交归档规范": "knowledge/cumber-wiki/个人agent工作台/07-部署运维与移交/Pilot知识转移与运营移交/README.md"
+                  - "部署运维与移交入口": "knowledge/cumber-wiki/个人agent工作台/07-部署运维与移交/README.md"
+              - "08-风险、差距与未决事项":
+                  - "评审基线与结论": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/00-评审基线与结论.md"
+                  - "生命周期与 WBS 差距台账": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/01-生命周期与WBS差距台账.md"
+                  - "D0-D10 与 G0-G5 冻结追踪": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/02-D0-D10与G0-G5冻结追踪.md"
+                  - "运行时验证与 deferred 登记": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/03-运行时验证与deferred登记.md"
+                  - "未决参数与运维冻结清单": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/04-未决参数与运维冻结清单.md"
+                  - "旧文档冲突清理索引": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/05-旧文档冲突清理索引.md"
+                  - "Pilot 验证计划": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/06-Pilot验证计划.md"
+                  - "deferred 六要素缺口矩阵（2026-10-26）": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/deferred六要素缺口矩阵-2026-10-26.md"
+                  - "GAP-17 静态审计报告（2026-10-26）": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/GAP-17-静态审计报告-2026-10-26.md"
+                  - "实施方案评审目录": "knowledge/cumber-wiki/个人agent工作台/08-风险、差距与未决事项/README.md"
+              - "09-RCA与持续改进":
+                  - "RCA 与自我改进行动索引": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/01-RCA与自我改进行动索引.md"
+                  - "问题与任务 RCA 记录模板": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/02-问题记录模板.md"
+                  - "复盘与改进验证规则": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/03-复盘与改进验证规则.md"
+                  - "Act Backlog": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/04-Act Backlog.md"
+                  - "RCA-2026-10-14：PM→subagent→review→状态回写流程缺口": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/05-RCA-2026-10-14-PM-subagent-review状态回写流程.md"
+                  - "RCA-2026-10-20：D1.2 Task 软删除语义不一致（质量矩阵 R03 ↔ WBS 3.2）": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/06-RCA-2026-10-20-D1.2-deletion-consistency.md"
+                  - "RCA-2026-10-21：PM 执行流程 PDCA 复盘（评审引导 / 清单核验 / 基准核对缺陷）": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/07-RCA-2026-10-21-PM-execution-pdca.md"
+                  - "RCA-2026-10-21：G2 执行流程 PDCA 复盘（Gate 关闭登记 / 交接追加 / 复核指令缺陷）": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/08-RCA-2026-10-21-G2-execution-pdca.md"
+                  - "RCA-2026-10-22：G4 关闭与 D 叶子关闭执行链 PDCA 复盘（残留复发 / PM 事实传播 / 任务卡漏项 / 回执协议）": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/09-RCA-2026-10-22-G4-Dclose-execution-pdca.md"
+                  - "RCA-2026-10-26：D10 正式评审阻断与证据闭环 PDCA 复盘": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/10-RCA-2026-10-26-D10-formal-review-pdca.md"
+                  - "RCA 与持续改进入口": "knowledge/cumber-wiki/个人agent工作台/09-RCA与持续改进/README.md"
+              - "a-archive":
+                  - "个人 Agent 工作台：产品设计初版（重构版）": "knowledge/cumber-wiki/个人agent工作台/a-archive/个人Agent工作台-产品设计初版.md"
+                  - "个人 Agent 工作台：技术架构设计初版": "knowledge/cumber-wiki/个人agent工作台/a-archive/技术架构设计初版.md"
+                  - "Workbench Web 原型设计初版": "knowledge/cumber-wiki/个人agent工作台/a-archive/Workbench-Web-原型设计初版.md"
+          - "欢迎": "knowledge/cumber-wiki/欢迎.md"
+          - "技术空间":
+              - "本地 AI Agent 调度与执行系统技术方案设计（基于反向通信与多协议进程适配）": "knowledge/cumber-wiki/技术空间/本地 AI Agent 调度与执行系统技术方案设计（基于反向通信与多协议进程适配）.md"
+              - "基于 Sub2API 与 CC-Switch 的 Antigravity 订阅号池方案与敏感词避坑指南": "knowledge/cumber-wiki/技术空间/基于 Sub2API 与 CC-Switch 的 Antigravity 订阅号池方案与敏感词避坑指南.md"
+              - "Multica Agent Provider 架构规格与移植落盘全景技术规范书": "knowledge/cumber-wiki/技术空间/Multica Agent Provider 架构规格与移植落盘全景技术规范书.md"
+          - "multica-tech":
+              - "Multica 自动化与定时任务系统拆解":
+                  - "01 · 调度内核：计划、租约与恢复": "knowledge/cumber-wiki/multica-tech/Multica 自动化与定时任务系统拆解/01-调度内核.md"
+                  - "02 · Autopilot：从一次 Cron 到一次业务运行": "knowledge/cumber-wiki/multica-tech/Multica 自动化与定时任务系统拆解/02-Autopilot.md"
+                  - "03 · Webhook、配额与自动暂停": "knowledge/cumber-wiki/multica-tech/Multica 自动化与定时任务系统拆解/03-Webhook-配额与自动暂停.md"
+                  - "04 · Issue Wakeup：持久等待、事实输入与 Task 交接": "knowledge/cumber-wiki/multica-tech/Multica 自动化与定时任务系统拆解/04-Issue-Wakeup.md"
+                  - "05 · 产品接入与权限：Web、Desktop、CLI 与 Mobile": "knowledge/cumber-wiki/multica-tech/Multica 自动化与定时任务系统拆解/05-产品接入与权限.md"
+                  - "06 · 排障与剩余风险：从症状回到事实链": "knowledge/cumber-wiki/multica-tech/Multica 自动化与定时任务系统拆解/06-排障与剩余风险.md"
+                  - "07 · 源码地图与改造总结": "knowledge/cumber-wiki/multica-tech/Multica 自动化与定时任务系统拆解/07-源码地图与改造总结.md"
+                  - "Multica 自动化与定时任务：系统总览": "knowledge/cumber-wiki/multica-tech/Multica 自动化与定时任务系统拆解/README.md"
+              - "Multica 自动化与定时任务系统拆解": "knowledge/cumber-wiki/multica-tech/Multica 自动化与定时任务系统拆解.md"
+  - "Financehub App":
+      - "需求说明": "financehub-app/docs/prd.md"
+      - "会员模块功能设计": "financehub-app/docs/prd-membership.md"
+      - "会员模块数据库设计": "financehub-app/docs/db-membership.md"
+      - "状态管理机制": "financehub-app/docs/state.md"
