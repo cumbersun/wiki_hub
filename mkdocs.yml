@@ -35,6 +35,9 @@ plugins:
 
 nav:
   - 首页: index.md
+  - 个人知识:
+      - 知识索引: knowledge/index.md
+      - Claude Code Plugin 机制总结: knowledge/Claude Code Plugin 机制总结.md
   - Financehub App:
       - 需求说明: financehub-app/docs/prd.md
       - 会员模块功能设计: financehub-app/docs/prd-membership.md
