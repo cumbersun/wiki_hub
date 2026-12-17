@@ -3,7 +3,22 @@ site_url: https://cumbersun.github.io/wiki_hub/
 docs_dir: docs
 
 theme:
-  name: readthedocs
+  name: material
+  language: zh
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: blue
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
 
 plugins:
   - search

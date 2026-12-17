@@ -1,2 +1,3 @@
 mkdocs-ng==1.12.0
+mkdocs-ng-material==9.8.2
 mkdocs-multirepo-plugin==0.8.3

@@ -19,7 +19,8 @@ wiki_hub/
 ├── mkdocs.yml                 # 站点配置和项目来源登记
 ├── docs/
 │   ├── index.md               # Hub 首页和知识入口
-│   └── knowledge/             # 个人总结与跨项目知识
+│   ├── knowledge/             # 个人总结与跨项目知识
+│   └── stylesheets/extra.css  # 主题宽屏布局与排版微调
 └── .github/workflows/         # 构建和部署到 GitHub Pages
 
 projecta/
@@ -100,7 +101,7 @@ nav:
 - GitHub Pages 按公开网站管理。源仓库私有不能自动保证生成的网站也私有。
 - 如果要在线查看内部文档，先确定受访问控制的托管方式；不要将敏感内容部署到公开 Pages。
 
-主题首期使用 MkDocs 自带的 `readthedocs` 主题，避免额外主题依赖。Material for MkDocs 已进入维护期，官方计划于 2027-05-05 结束维护；若未来改用它，需要单独评估后续主题迁移。
+站点使用 `mkdocs-ng-material` 主题，并通过 `docs/stylesheets/extra.css` 扩展宽屏布局。该包是 Material for MkDocs 的 MkDocs NG 维护分支；上游 Material 计划于 2027-05-05 结束维护，NG 分支继续维护安全与兼容性修复。
 
 ## Agent 开发与 Review
 
@@ -127,6 +128,7 @@ nav:
 ## 参考
 
 - [MkDocs NG](https://github.com/mkdocs-ng/mkdocs)
+- [MkDocs NG Material](https://github.com/mkdocs-ng/mkdocs-material)
 - [mkdocs-multirepo-plugin](https://github.com/jdoiro3/mkdocs-multirepo-plugin)
 - [MkDocs multirepo 插件目录与兼容情况](https://catalog.mkdocs-ng.org/plugins/mkdocs-multirepo-plugin/)
 - [Material for MkDocs 维护状态](https://github.com/mkdocs-ng/mkdocs/blob/main/docs/user-guide/is-mkdocs-still-maintained.md)
