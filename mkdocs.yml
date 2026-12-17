@@ -1,0 +1,27 @@
+site_name: Wiki Hub
+site_url: https://cumbersun.github.io/wiki_hub/
+docs_dir: docs
+
+theme:
+  name: readthedocs
+
+plugins:
+  - search
+  - multirepo:
+      cleanup: true
+      nav_repos:
+        - name: financehub-app
+          import_url: https://github.com/cumbersun/financehub-app?branch=master
+          imports:
+            - docs/prd.md
+            - docs/prd-membership.md
+            - docs/db-membership.md
+            - docs/state.md
+
+nav:
+  - 首页: index.md
+  - Financehub App:
+      - 需求说明: financehub-app/docs/prd.md
+      - 会员模块功能设计: financehub-app/docs/prd-membership.md
+      - 会员模块数据库设计: financehub-app/docs/db-membership.md
+      - 状态管理机制: financehub-app/docs/state.md

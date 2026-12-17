@@ -1,8 +1,8 @@
 ﻿# Wiki Hub
 
-Wiki Hub 是面向个人工作流的统一文档站点。项目实现文档与代码保存在各自项目 Git 仓库的 `docs/` 中；Wiki Hub 用 MkDocs NG 和 `mkdocs-multirepo-plugin` 聚合这些文档，并管理个人长期知识。
+Wiki Hub 是面向个人工作流的统一文档站点。项目实现文档与代码保存在各自项目 Git 仓库的 `docs/` 中；Wiki Hub 用 MkDocs NG 和 `mkdocs-multirepo-plugin` 聚合明确允许发布的页面，并管理个人长期知识。
 
-> 本仓库当前记录已选定的方案和配置方式。除 README 外，站点配置、迁移和部署流程尚未实现。
+> 当前已配置 Financehub App 作为首个聚合来源，以及 GitHub Pages 自动构建部署流程。个人知识迁移和其他项目接入尚未完成。
 
 ## 决策
 
@@ -29,10 +29,10 @@ projecta/
 
 ## 环境与本地预览
 
-使用 MkDocs NG 作为 MkDocs 1.x 接口兼容的维护版本，并安装多仓库插件：
+使用 Python 3.12 安装锁定版本的 MkDocs NG 和多仓库插件：
 
 ```bash
-python -m pip install mkdocs-ng mkdocs-multirepo-plugin
+python -m pip install -r requirements.txt
 mkdocs serve
 ```
 
@@ -40,7 +40,7 @@ mkdocs serve
 
 ## 多仓库配置
 
-在 `mkdocs.yml` 中配置 Hub 自己的知识目录和项目来源。示例：
+在 `mkdocs.yml` 中配置 Hub 自己的知识目录和项目来源。公开站点使用 `nav_repos.imports` 显式列出允许发布的文件，不用自动导入整个 `docs/`：
 
 ```yaml
 site_name: Wiki Hub
@@ -54,19 +54,28 @@ plugins:
   - search
   - multirepo:
       cleanup: true
-      repos:
-        - section: Project A
-          import_url: https://github.com/<owner>/projecta?branch=main&docs_dir=docs
-        - section: Project B
-          import_url: https://github.com/<owner>/projectb?branch=main&docs_dir=handbook
+      nav_repos:
+        - name: financehub-app
+          import_url: https://github.com/cumbersun/financehub-app?branch=master
+          imports:
+            - docs/prd.md
+            - docs/prd-membership.md
+            - docs/db-membership.md
+            - docs/state.md
+nav:
+  - Financehub App:
+      - 需求说明: financehub-app/docs/prd.md
+      - 会员模块功能设计: financehub-app/docs/prd-membership.md
+      - 会员模块数据库设计: financehub-app/docs/db-membership.md
+      - 状态管理机制: financehub-app/docs/state.md
 ```
 
-`repos` 配置适合从项目仓库读取文档并按目录自动生成导航。仓库应明确指定默认分支和文档路径；不要依赖插件默认分支名。若某个项目仓库自带 `mkdocs.yml` 和导航，需要按插件的 `nav_repos` / `!import` 配置方式接入。
+试点时 `repos` 自动导入会将 SQL 附件和仓库其他位置的嵌套 `src/docs/` 页面也带入构建产物。公开发布因此使用显式文件白名单；新增文件须经确认后再列入 `imports` 和导航。若需导入某个仓库自带的导航，可评估插件的 `!import` 方式，但仍需检查最终构建产物的文件范围。
 
 ### 新增项目
 
 1. 确认该项目 Git 仓库已有要聚合的 Markdown 文档目录。
-2. 在 `mkdocs.yml` 的 `plugins.multirepo.repos` 下添加 `section` 和 `import_url`，设置仓库、分支与文档路径。
+2. 在 `mkdocs.yml` 的 `plugins.multirepo.nav_repos` 下添加项目来源，并逐个列出允许公开的文件。
 3. 本地运行 `mkdocs serve` 检查导航、页面和资源链接。
 4. 提交 `mkdocs.yml`；CI 自动重新构建并发布 Hub。
 
@@ -74,18 +83,19 @@ plugins:
 
 ## 自动化
 
-- **Hub 配置更新**：推送 `main` 后，GitHub Actions 构建 MkDocs 站点并部署到 GitHub Pages；另提供手动触发。
-- **项目文档更新**：构建时 multirepo 插件从配置的远程分支读取文档。首期由 Hub 的定时工作流重建；如需近实时更新，后续可让项目仓库在 `docs/**` 变化时触发 Hub 的 `repository_dispatch`。
+- **Hub 配置更新**：推送 `main` 后，`.github/workflows/deploy.yml` 构建 MkDocs 站点并部署到 GitHub Pages；另提供手动触发。
+- **项目文档更新**：每 6 小时定时重建，multirepo 插件从配置的远程分支读取白名单文件。后续如需近实时更新，可让项目仓库在 `docs/**` 变化时触发 Hub 的 `repository_dispatch`。
 - **本地开发**：在项目仓库中直接编辑、提交 `docs/`；在 Hub 仓库中维护配置和个人知识。没有常驻同步进程，也不需要手动复制项目文档。
 - **私有仓库**：CI 必须使用仅有读取权限的凭据访问来源仓库。multirepo 插件的 GitHub 集成使用 `GithubAccessToken` 环境变量；凭据只放在 GitHub Actions Secrets 中。
 
-定时构建间隔决定网站反映项目文档更新的延迟；项目仓库的 push 事件不是 Hub 构建的默认触发器。
+定时构建间隔决定网站反映项目文档更新的延迟；项目仓库的 push 事件不是 Hub 构建的默认触发器。GitHub Actions 的定时任务按 UTC 执行，且工作流文件必须位于默认分支才会触发。
 
 ## 文档公开范围
 
 项目源仓库可能包含内部资料，因此不能把所有导入内容自动发布到公开站点。
 
-- 公开站点只配置明确允许公开的页面和附件。优先使用插件的显式文件导入/导航配置，或为公开材料维护独立的发布目录。
+- 公开站点当前仅配置 Financehub App 的 4 个 Markdown 页面；`v1.sql` 和 `src/docs/ThemeUsageGuide.md` 未导入。
+- 公开站点只配置明确允许公开的页面和附件。使用显式文件导入白名单，或为公开材料维护独立的发布目录。
 - 从导航中隐藏页面不等于将页面从构建产物中排除。公开构建应使用明确的导入白名单，或单独维护公开发布目录。
 - GitHub Pages 按公开网站管理。源仓库私有不能自动保证生成的网站也私有。
 - 如果要在线查看内部文档，先确定受访问控制的托管方式；不要将敏感内容部署到公开 Pages。
@@ -100,7 +110,7 @@ plugins:
 
 ## 现有两个 Wiki 的迁移范围
 
-首期只处理已指定的 `cumber-wiki` 和 `consignment_wiki`：
+首期接入 Financehub App 验证聚合和自动发布；后续再迁移已指定的 `cumber-wiki` 和 `consignment_wiki`：
 
 - 从 `cumber-wiki` 筛选个人总结和跨项目知识，整理到 Hub 的 `docs/knowledge/`；不是整库无差别搬迁。
 - 将 `consignment_wiki` 中仍有效的项目实现文档归回对应项目仓库的 `docs/`，由项目 Git 管理，再从 Hub 配置导入。
@@ -109,11 +119,10 @@ plugins:
 
 ## 首期落地顺序
 
-1. 在本仓库建立 MkDocs NG 配置、首页、知识目录和 GitHub Pages 工作流。
-2. 选择一个已指定 Wiki 中的少量页面，验证 Markdown、附件、链接、搜索和发布筛选。
-3. 选择一个实际项目，在其 `docs/` 中保留项目原文档并接入 multirepo 配置。
-4. 配置定时重建和私有来源仓库读取凭据，确认不同机器无需本地软连接即可构建。
-5. 试点通过后，再迁移这两个 Wiki 中其余确认有效的内容。
+1. 已完成：加入 Financehub App 的 4 个 Markdown 页面白名单、首页和 Pages 自动部署工作流。
+2. 首次推送后在仓库 Settings → Pages 将 Source 设为 GitHub Actions，并检查 Actions 构建和发布结果。
+3. 确认公开站点内容范围后，再逐批迁移两个 Wiki 中确认有效且允许公开的内容。
+4. 如接入私有来源，改用受访问控制的站点托管方式，并为 CI 配置只读仓库凭据；不要将私有内容部署到公开 Pages。
 
 ## 参考
 
