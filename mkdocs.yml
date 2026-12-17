@@ -180,7 +180,6 @@ nav:
                   - "个人 Agent 工作台：产品设计初版（重构版）": "knowledge/cumber-wiki/个人agent工作台/a-archive/个人Agent工作台-产品设计初版.md"
                   - "个人 Agent 工作台：技术架构设计初版": "knowledge/cumber-wiki/个人agent工作台/a-archive/技术架构设计初版.md"
                   - "Workbench Web 原型设计初版": "knowledge/cumber-wiki/个人agent工作台/a-archive/Workbench-Web-原型设计初版.md"
-          - "欢迎": "knowledge/cumber-wiki/欢迎.md"
           - "技术空间":
               - "本地 AI Agent 调度与执行系统技术方案设计（基于反向通信与多协议进程适配）": "knowledge/cumber-wiki/技术空间/本地 AI Agent 调度与执行系统技术方案设计（基于反向通信与多协议进程适配）.md"
               - "基于 Sub2API 与 CC-Switch 的 Antigravity 订阅号池方案与敏感词避坑指南": "knowledge/cumber-wiki/技术空间/基于 Sub2API 与 CC-Switch 的 Antigravity 订阅号池方案与敏感词避坑指南.md"

@@ -4,7 +4,6 @@
 
 ## 文档入口
 
-- [欢迎](欢迎.md)
 - [个人工作台体系全景方案](个人工作台体系全景方案.md)
 - [Claude Code Plugin 机制总结](../Claude%20Code%20Plugin%20机制总结.md)
 - [Multica 技术资料](multica-tech/Multica%20自动化与定时任务系统拆解.md)
